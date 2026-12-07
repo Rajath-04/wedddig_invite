@@ -13,7 +13,7 @@ else:
 
 app=Flask(__name__); app.secret_key=os.environ['SECRET_KEY']; password=os.environ['OWNER_PASSWORD']; app.config.update(SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SAMESITE='Strict',SESSION_COOKIE_SECURE=os.getenv('HTTPS','1')=='1',MAX_CONTENT_LENGTH=16384)
 DB=os.getenv('DB_PATH') or os.path.join(app.root_path,'wedding.sqlite3')
-DB_URL=(os.getenv('DATABASE_URL') or os.getenv('POSTGRES_URL') or '').strip()
+DB_URL=(os.getenv('DATABASE_URL') or os.getenv('POSTGRES_URL') or os.getenv('STORAGE_DATABASE_URL') or os.getenv('STORAGE_POSTGRES_URL') or os.getenv('STORAGE_URL') or next((v for k,v in os.environ.items() if k.endswith(('_DATABASE_URL','_POSTGRES_URL')) and v.strip()),'')).strip()
 if DB_URL.startswith('postgres://'): DB_URL=DB_URL.replace('postgres://','postgresql://',1)
 _schema_ready=False
 def find_song():
