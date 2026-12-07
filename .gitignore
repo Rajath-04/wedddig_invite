@@ -1,0 +1,6 @@
+.env
+.vercel
+__pycache__/
+*.pyc
+wedding_server/__pycache__/
+wedding_server/wedding.sqlite3
