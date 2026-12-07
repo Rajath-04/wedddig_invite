@@ -1,13 +1,7 @@
 {
   "functions": {
-    "api/index.py": {
+    "app.py": {
       "includeFiles": "wedding_server/**"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api/index"
-    }
-  ]
+  }
 }
